@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top"><h1>{{ title }}</h1><a href="{% url 'home' %}">Back to appointments</a></div>
+<form class="actions" style="margin-bottom:14px">Consult with
+{% for f in faculty_list %}<a class="btn {% if f != faculty %}ghost{% endif %}" href="?faculty={{ f.pk }}">{{ f.get_full_name|default:f.username }}</a>{% empty %}No faculty yet.{% endfor %}
+</form>
+<div class="layout">
+{% include "_calendar.html" %}
+<section class="card">
+<h3>{{ day|date:"l, M d" }}</h3>
+{{ form.non_field_errors }}{{ form.schedule.errors }}
+{% if has_free %}
+<form method="post">{% csrf_token %}<input type="hidden" name="faculty" value="{{ faculty.pk }}">
+<p><label>Time<select name="schedule" required><option value="">Select a time</option>
+{% for o in options %}<option value="{{ o.value }}" {% if not o.free %}disabled{% endif %}>{{ o.label }}{% if not o.free %} (not available){% endif %}</option>{% endfor %}
+</select></label></p>
+<p><label>What is it about?<input class="wide" name="topic" maxlength="150" required value="{{ form.topic.value|default_if_none:'' }}"></label></p>
+<p><label>Details (optional)<textarea name="details" maxlength="300" rows="3">{{ form.details.value|default_if_none:"" }}</textarea></label></p>
+<button class="btn">{{ title }}</button>
+</form>
+{% else %}<p>No free times on this day. Pick a highlighted date.</p>{% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+<dialog id="leave" class="danger-box"><h3>Set yourself On Leave</h3><p>Appointments in this period will be cancelled and students notified.</p>
+<form method="post" action="{% url 'add_leave' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">{{ leave_form.as_p }}<div class="actions"><button class="btn danger">Confirm leave</button><button type="button" class="btn ghost" onclick="this.closest('dialog').close()">Back</button></div></form></dialog>

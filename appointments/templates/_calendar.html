@@ -1,0 +1,7 @@
+<div class="card">
+<div class="month"><a href="?{{ query }}date={{ cal.prev|date:'Y-m-d' }}" aria-label="Previous month">&lsaquo;</a><h3>{{ cal.first|date:"F Y" }}</h3><a href="?{{ query }}date={{ cal.next|date:'Y-m-d' }}" aria-label="Next month">&rsaquo;</a></div>
+<div class="cal"><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b>
+{% for week in cal.weeks %}{% for c in week %}{% if c.other %}<span></span>{% elif c.past %}<span class="past">{{ c.date.day }}</span>{% else %}<a href="?{{ query }}date={{ c.date|date:'Y-m-d' }}" class="{% if c.note == "On leave" %}leave{% elif c.note %}open{% endif %}{% if c.today %} today{% endif %}{% if c.date == day %} sel{% endif %}">{{ c.date.day }}{% if c.note %}<small>{{ c.note }}</small>{% endif %}</a>{% endif %}{% endfor %}{% endfor %}
+</div>
+<p class="legend"><i class="key open"></i> Available <i class="key sel"></i> Selected <i class="key"></i> Not available</p>
+</div>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1><p class="sub">Past and cancelled consultations.</p>
+{% for a in items %}<article class="card row">
+<div class="date">{{ a.schedule|date:"M" }}<b>{{ a.schedule|date:"d" }}</b></div>
+<div class="grow"><h3>{{ a.topic }}</h3>
+<div>{{ a.schedule|date:"M d, Y, g:i A" }} with {% if faculty_user %}{{ a.student.get_full_name|default:a.student.username }}{% else %}{{ a.faculty.get_full_name|default:a.faculty.username }}{% endif %}</div>
+<span class="pill {{ a.status }}">{% if a.status == "approved" %}Completed{% elif a.status == "pending" %}Expired{% else %}Cancelled{% endif %}</span>
+{% if a.cancel_reason %}<div><small>Reason: {{ a.cancel_reason }}</small></div>{% endif %}
+</div></article>
+{% empty %}<div class="card empty">Nothing in your history yet.</div>{% endfor %}
+{% endblock %}
