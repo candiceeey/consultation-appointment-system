@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if faculty_user %}
+<div class="top"><div><h1>Today's Consultation Lineup</h1>
+<p class="sub">Review incoming student requests and manage your advising schedule.</p></div>
+</div>
+<section><h3>Today's Approved Appointments</h3><br>
+<div class="cards">{% for a in todays %}{% include "_card.html" %}{% empty %}<div class="card empty">No approved consultations scheduled for today.</div>{% endfor %}</div>
+</section><br>
+<details class="card"><summary><b>Upcoming approved ({{ upcoming|length }})</b></summary><br>
+<div class="cards">{% for a in upcoming %}{% include "_card.html" %}{% empty %}<p>No upcoming consultations.</p>{% endfor %}</div></details>
+<section class="capsule compact"><h3>Pending Requests ({{ pending|length }})</h3>
+<div class="cards">{% for a in pending %}{% include "_card.html" %}{% empty %}<div class="card">You're all caught up.</div>{% endfor %}</div>
+</section>
+{% else %}
+<div class="top"><div><h1>Ready for your next breakthrough, {{ user.username }}</h1>
+<p class="sub">Manage your consultation requests and stay on track with your advisors.</p></div>
+<a class="btn" href="{% url 'book' %}">Book a consultation</a></div>
+<div class="columns">
+{% for title, items, empty in groups %}
+<section><h3>{{ title }} ({{ items|length }})</h3><br>
+<div class="cards">
+{% for a in items %}{% include "_card.html" %}{% empty %}<div class="card empty">{{ empty }}</div>{% endfor %}
+</div></section>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

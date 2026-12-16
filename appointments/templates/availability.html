@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top"><h1>My schedule</h1><span>Click a date, then add the hours you're free.</span></div>
+<div class="layout">
+{% include "_calendar.html" %}
+<section class="card">
+<h3>{{ day|date:"l, M d" }}</h3>
+{% for a in bookings %}<div class="actions"><span class="grow">{{ a.schedule|date:"g:i A" }} {{ a.topic }} ({{ a.get_status_display }})</span>{% include "_cancel.html" %}</div>{% endfor %}
+{% for h in hours %}<form class="actions" method="post" action="{% url 'remove_hours' h.pk %}">{% csrf_token %}<span class="grow">{{ h.start|time:"g:i A" }} to {{ h.end|time:"g:i A" }}</span><button class="btn ghost">Remove</button></form>
+{% empty %}<p>Not available on this day.</p>{% endfor %}
+{% if not past %}
+<div class="actions">
+<form method="post">{% csrf_token %}<input type="hidden" name="start" value="08:00"><input type="hidden" name="end" value="12:00"><button class="btn">Morning, 8 to 12</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="start" value="13:00"><input type="hidden" name="end" value="17:00"><button class="btn">Afternoon, 1 to 5</button></form>
+</div>
+<hr><b>Or set your own time</b>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Add hours</button></form>
+{% endif %}
+<hr><b class="red">On Leave</b>
+{% for l in leaves %}<form class="actions leave-row" method="post" action="{% url 'remove_leave' l.pk %}">{% csrf_token %}<span class="grow">{{ l.start|date:"M d" }} to {{ l.end|date:"M d, Y" }}</span><button class="btn ghost">End leave</button></form>{% endfor %}
+<p><button type="button" class="btn danger" onclick="document.getElementById('leave').showModal()">Set On Leave</button></p>
+</section>
+</div>
+{% include "_leave.html" %}
+{% endblock %}

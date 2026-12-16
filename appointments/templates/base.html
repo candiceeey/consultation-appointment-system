@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCIS Faculty Consultation Appointment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:16px/1.5 "Segoe UI",sans-serif;background:#fff6e8;color:#3b1d0e}
+header{background:linear-gradient(100deg,#b93815,#e8590c);border-bottom:5px solid #fca815}
+.bar{max-width:1600px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brand{margin-right:auto;color:#fff;font-size:20px;font-weight:700;text-decoration:none}
+nav a,nav button{color:#fff;background:none;border:0;border-radius:99px;padding:7px 14px;font:inherit;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover,nav .on{background:#7c2d12}
+.dot{background:#fff;color:#b93815;border-radius:99px;padding:0 7px;font-size:12px;font-weight:700}
+main{flex:1;width:100%;max-width:1600px;margin:auto;padding:20px 24px}
+h1{color:#9a3412;margin:0;font-size:30px}h3{margin:0}a{color:#b93815}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stats .card{margin:0;border-top:5px solid #fb8c1e}.stats b{display:block;font-size:32px;color:#9a3412;line-height:1.2}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+.side div{border-top:1px solid #fbd9a8;padding:10px 0;font-size:14px;margin-top:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid #fbd9a8;border-radius:14px;padding:18px;margin-bottom:14px}
+.row{display:flex;gap:18px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.date{width:74px;height:78px;flex:none;border-radius:10px;background:#fee6bf;color:#9a3412;text-align:center;padding-top:8px}
+.date b{display:block;font-size:28px;line-height:1.1}
+.pill{display:inline-block;border-radius:99px;padding:1px 12px;font-size:13px;font-weight:600;background:#fee6bf;color:#8a4b00}
+.pill.approved{background:#d8f3e4;color:#14603f}.pill.cancelled{background:#eceef1;color:#555d6b}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{display:inline-block;background:#c2410c;color:#fff;border:2px solid #c2410c;border-radius:8px;padding:7px 16px;font:600 15px "Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#fff;color:#9a3412}
+.narrow{max-width:420px;margin:auto;border-top:6px solid #fb8c1e;padding:26px}
+.narrow label{display:block;font-weight:600;margin-bottom:4px}
+.narrow input,.narrow select{width:100%;padding:10px;border:1px solid #e0b98a;border-radius:8px;font:inherit}
+.narrow .btn{width:100%}.helptext,.helptext ul{font-size:13px;color:#7a5a45;display:block}
+.errorlist{color:#b42318;padding-left:18px}
+.unread{border-left:6px solid #fb8c1e;background:#fffaf0}
+.empty{text-align:center;padding:40px;border-style:dashed}
+:focus-visible{outline:3px solid #fca815;outline-offset:2px}
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.month h3{font-size:22px}
+.month a{width:40px;height:40px;border-radius:50%;background:#fee6bf;font-size:26px;line-height:36px;text-align:center;text-decoration:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal b{font-size:12px;color:#9a7358;padding-bottom:4px}
+.cal a,.cal .past{height:58px;border-radius:10px;padding-top:8px;text-decoration:none;color:#3b1d0e;background:#f6f4f2}
+.cal .past{background:none;color:#c4b8ae}.cal small{display:block;font-size:11px;white-space:nowrap;overflow:hidden}
+.cal .open,.key.open{background:#ffe2b0;font-weight:700}.cal a:hover{box-shadow:inset 0 0 0 2px #fb8c1e}
+.cal .today{text-decoration:underline}.cal .sel,.key.sel{background:#c2410c;color:#fff}
+.legend{font-size:13px;margin:14px 0 0}.key{display:inline-block;width:12px;height:12px;border-radius:4px;background:#f6f4f2;border:1px solid #d9cfc6;margin:0 4px 0 12px}
+select{width:100%;padding:10px;border:1px solid #e0b98a;border-radius:8px;font:inherit;background:#fff}option:disabled{color:#b5aaa0}
+.wide,input[type=time]{width:100%;padding:9px;border:1px solid #e0b98a;border-radius:8px;font:inherit}
+dialog{border:0;border-top:6px solid #fb8c1e;border-radius:14px;padding:24px;width:min(420px,92vw);color:#3b1d0e}
+dialog::backdrop{background:rgba(59,29,14,.55)}dialog h3{margin-bottom:8px}
+textarea{width:100%;padding:9px;border:1px solid #e0b98a;border-radius:8px;font:inherit}
+.sub{margin:4px 0 18px;color:#7a5a45}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px}
+.cards .card{margin:0}.capsule{background:#fee6bf;border-radius:22px;padding:16px}
+#id_role{display:flex;gap:8px}#id_role>div{flex:1}#id_role label{border:2px solid #fb8c1e;border-radius:99px;padding:8px;text-align:center;cursor:pointer}
+#id_role input{width:auto;margin-right:6px;accent-color:#c2410c}#id_role label:has(:checked){background:#fee6bf}
+.menu{display:inline-block;position:relative;color:#fff}.menu summary{cursor:pointer;list-style:none;padding:6px 14px;border:1px solid #ffd7b0;border-radius:99px}
+.menu div{position:absolute;right:0;top:44px;z-index:5;background:#7c2d12;border-radius:12px;padding:6px;min-width:150px;display:grid;text-align:left}
+.menu div a,.menu div button{text-align:left;border-radius:8px}.menu div a:hover,.menu div button:hover{background:#b93815}
+.btn.danger{background:#c81e1e;border-color:#c81e1e}.btn.danger.ghost{background:#fff;color:#b91c1c}
+.red{color:#b91c1c}.leave-banner,.leave-row{background:#fde8e8;color:#991b1b;border:1px solid #f3a6a6;border-left:6px solid #c81e1e;border-radius:10px;padding:10px 14px}
+.leave-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.cal .leave{background:#fde8e8;color:#b91c1c;box-shadow:inset 0 0 0 2px #c81e1e}.cal .sel.leave{background:#c81e1e;color:#fff}
+.danger-box{border-top-color:#c81e1e}
+.compact{padding:12px 14px;border-radius:16px}.compact h3{font-size:16px}
+.compact .cards{gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.compact .card{padding:10px 12px;font-size:13px;border-radius:10px}.compact .row{gap:10px}.compact .card h3{font-size:14px}
+.compact .date{width:48px;height:50px;padding-top:4px;font-size:11px}.compact .date b{font-size:18px}
+.compact .pill{display:none}.compact .actions{margin-top:6px;gap:6px}
+.compact .btn{font-size:13px;padding:4px 12px;min-height:34px}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px;align-items:start}
+.card{box-shadow:0 3px 14px rgba(154,52,18,.07)}.btn:hover{filter:brightness(1.08);box-shadow:0 3px 10px rgba(154,52,18,.25)}
+footer{text-align:center;font-size:13px;padding:18px;color:#7a5a45}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="{% url 'home' %}">CCIS Connect{% if user.is_authenticated %} — {% if faculty_user %}Faculty Desk{% else %}Student Portal{% endif %}{% endif %}</a>
+<nav>
+{% with page=request.resolver_match.url_name %}
+{% if user.is_authenticated %}
+<a {% if page == 'home' %}class="on"{% endif %} href="{% url 'home' %}">Appointments</a>
+<a {% if page == 'notifications' %}class="on"{% endif %} href="{% url 'notifications' %}">Notifications{% if unread %} <span class="dot">{{ unread }}</span>{% endif %}</a>
+{% if faculty_user %}<a {% if page == 'availability' %}class="on"{% endif %} href="{% url 'availability' %}">My schedule</a>{% endif %}
+<a {% if page == 'history' %}class="on"{% endif %} href="{% url 'history' %}">History</a>
+<details class="menu"><summary>{{ user.username }} &#9662;</summary><div>
+<a href="{% url 'settings' %}">Settings</a>
+<button type="button" onclick="document.getElementById('logout').showModal()">Log out</button>
+</div></details>
+{% else %}
+<a {% if page == 'login' %}class="on"{% endif %} href="{% url 'login' %}">Log in</a>
+<a {% if page == 'register' %}class="on"{% endif %} href="{% url 'register' %}">Register</a>
+{% endif %}
+{% endwith %}
+</nav>
+</div></header>
+<main>
+{% for m in messages %}<p class="card" role="status">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>Student project for IT 120. Not an official CCIS system.</footer>
+{% if user.is_authenticated %}
+<dialog id="logout"><h3>Log out?</h3><p>You'll need to sign in again to continue.</p>
+<form class="actions" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn">Log out</button><button type="button" class="btn ghost" onclick="this.closest('dialog').close()">Stay</button></form></dialog>
+<dialog id="cancel"><h3>Cancel appointment</h3><p id="cancel-topic"></p>
+<form method="post" id="cancel-form">{% csrf_token %}<label>Reason (required)<textarea name="reason" maxlength="100" rows="3" required></textarea></label>
+<div class="actions"><button class="btn">Confirm cancellation</button><button type="button" class="btn ghost" onclick="this.closest('dialog').close()">Keep appointment</button></div></form></dialog>
+<script>
+function askCancel(button){
+  var form=document.getElementById('cancel-form');
+  form.reset(); form.action=button.dataset.url;
+  document.getElementById('cancel-topic').textContent=button.dataset.topic;
+  document.getElementById('cancel').showModal();
+}
+</script>
+{% endif %}
+</body>
+</html>

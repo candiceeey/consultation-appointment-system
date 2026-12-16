@@ -1,0 +1,16 @@
+<article class="card row">
+<div class="date">{{ a.schedule|date:"M" }}<b>{{ a.schedule|date:"d" }}</b></div>
+<div class="grow">
+<h3>{{ a.topic }}</h3>
+<div>{{ a.schedule|date:"D, g:i A" }} with {% if faculty_user %}{{ a.student.get_full_name|default:a.student.username }}{% else %}{{ a.faculty.get_full_name|default:a.faculty.username }}{% endif %}</div>
+{% if a.faculty.profile.office %}<div>Room: {{ a.faculty.profile.office }}</div>{% endif %}
+{% if a.details %}<div><small>{{ a.details }}</small></div>{% endif %}
+<span class="pill {{ a.status }}">{{ a.get_status_display }}</span>
+{% if not faculty_user and a.status == "approved" %}<div><small>Time is locked once approved. To change it, cancel and book again.</small></div>{% endif %}
+<div class="actions">
+{% if faculty_user and a.status == "pending" %}<form method="post" action="{% url 'status' a.pk 'approve' %}">{% csrf_token %}<button class="btn">Approve</button></form>{% endif %}
+{% if not faculty_user and a.status == "pending" %}<a class="btn ghost" href="{% url 'edit' a.pk %}">Edit</a>{% endif %}
+{% include "_cancel.html" %}
+</div>
+</div>
+</article>
